@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saffron Terrace | Reservation - Premium Restaurant Pakistan</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23d4af37'/%3E%3Ctext x='50' y='72' text-anchor='middle' fill='%235d3a1a' font-size='52'%3E🥄%3C/text%3E%3C/svg%3E">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-custom fixed-top" id="navbar">
+  <div class="container">
+    <a class="logo-container" href="index.html">
+      <div class="logo-icon"><i class="fas fa-utensil-spoon"></i></div>
+      <div class="logo-text-wrapper">
+        <div class="logo-text">Saffron Terrace</div>
+        <div class="logo-est">EST. 2010 | PAKISTAN</div>
+      </div>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+        <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link active" href="reservation.html">Reserve</a></li>
+        <li class="nav-item"><a class="nav-link" href="awards.html">Awards</a></li>
+        <li class="nav-item"><a class="nav-link" href="location.html">Location</a></li>
+        <li class="nav-item"><a class="nav-link" href="feedback.html">Feedback</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+  <div class="container hero-content" data-aos="fade-up">
+    <div class="hero-badge">ESTABLISHED 2010</div>
+    <h1 class="hero-title">Where Flavors<br>Tell Stories</h1>
+    <div class="gold-divider"></div>
+    <p class="lead mb-4">Experience the finest fusion of tradition and innovation</p>
+    <a href="#reservation" class="btn btn-gold btn-lg me-3">Book a Table</a>
+    <a href="#menu" class="btn btn-outline-gold btn-lg">Explore Menu</a>
+  </div>
+</section>
+
+<!-- Reservation Section -->
+<section class="section-padding" style="background: #fef9f0; margin-top: 76px;">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-5" data-aos="fade-right">
+        <h2 class="section-title text-start" style="font-size: 2.2rem;">Reserve Your Table</h2>
+        <div class="gold-divider" style="margin-left: 0;"></div>
+        <p>Experience the finest dining across Pakistan. Secure your table for an unforgettable culinary journey.</p>
+        <div class="mt-4">
+          <div class="d-flex mb-3"><i class="fas fa-phone-alt fa-2x me-3" style="color: #d4af37;"></i><div><strong>Call Us</strong><br>+92 300 1234567</div></div>
+          <div class="d-flex"><i class="fas fa-envelope fa-2x me-3" style="color: #d4af37;"></i><div><strong>Email</strong><br>reservations@saffronterrace.pk</div></div>
+        </div>
+      </div>
+      <div class="col-lg-7" data-aos="fade-left">
+        <div class="form-card">
+          <form id="reservationForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <input type="text" class="form-control form-control-custom" id="resName" placeholder="Full Name">
+                <div class="invalid-feedback-custom">Only alphabets allowed</div>
+              </div>
+              <div class="col-md-6">
+                <input type="tel" class="form-control form-control-custom" id="resPhone" placeholder="Phone (11 digits)">
+                <div class="invalid-feedback-custom">Exactly 11 digits required</div>
+              </div>
+              <div class="col-md-6">
+                <input type="email" class="form-control form-control-custom" id="resEmail" placeholder="Email Address">
+                <div class="invalid-feedback-custom">Valid email required</div>
+              </div>
+              <div class="col-md-6">
+                <input type="date" class="form-control form-control-custom" id="resDate">
+              </div>
+              <div class="col-md-6">
+                <input type="time" class="form-control form-control-custom" id="resTime">
+              </div>
+              <div class="col-md-6">
+                <select class="form-select form-control-custom" id="resGuests">
+                  <option>1 Guest</option><option>2 Guests</option><option>3 Guests</option>
+                  <option>4 Guests</option><option>5+ Guests</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-gold w-100 py-3">Confirm Reservation</button>
+              </div>
+              <div id="resMessage" class="text-center mt-2"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4 mb-4 mb-md-0">
+        <div class="d-flex align-items-center mb-3">
+          <div class="logo-icon me-2" style="width: 45px; height: 45px; font-size: 22px;"><i class="fas fa-utensil-spoon"></i></div>
+          <div>
+            <h4 class="mb-0" style="color: #d4af37;">Saffron Terrace</h4>
+            <small style="color: #b8860b;">EST. 2010 | Pakistan</small>
+          </div>
+        </div>
+        <p>Where culinary artistry meets warm hospitality.</p>
+      </div>
+      <div class="col-md-4 mb-4 mb-md-0">
+        <h5 class="mb-3">Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="index.html" style="color: #ccc; text-decoration: none;">Home</a></li>
+          <li><a href="menu.html" style="color: #ccc; text-decoration: none;">Menu</a></li>
+          <li><a href="reservation.html" style="color: #ccc; text-decoration: none;">Reservations</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h5 class="mb-3">Follow Us</h5>
+        <div class="d-flex gap-3">
+          <a href="#" style="color: #d4af37; font-size: 1.5rem;"><i class="fab fa-facebook"></i></a>
+          <a href="#" style="color: #d4af37; font-size: 1.5rem;"><i class="fab fa-instagram"></i></a>
+          <a href="#" style="color: #d4af37; font-size: 1.5rem;"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+    <hr class="mt-4" style="border-color: #2a3a3f;">
+    <p class="text-center mb-0 mt-3">&copy; 2026 Saffron Terrace, Pakistan. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 800, once: true });
+  
+  window.addEventListener('scroll', () => {
+    const navbar = document.getElementById('navbar');
+    if (navbar) {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    }
+  });
+  
+  function validateAlpha(s) { return /^[A-Za-z\s]+$/.test(s.trim()); }
+  function validatePhone(p) { return /^\d{11}$/.test(p); }
+  function validateEmail(e) { return /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/.test(e); }
+  
+  document.getElementById('reservationForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('resName');
+    const phone = document.getElementById('resPhone');
+    const email = document.getElementById('resEmail');
+    let valid = true;
+    
+    [name, phone, email].forEach(f => f.classList.remove('is-invalid'));
+    
+    if (!validateAlpha(name.value)) { name.classList.add('is-invalid'); valid = false; }
+    if (!validatePhone(phone.value)) { phone.classList.add('is-invalid'); valid = false; }
+    if (!validateEmail(email.value)) { email.classList.add('is-invalid'); valid = false; }
+    
+    const msg = document.getElementById('resMessage');
+    if (valid) { 
+      msg.innerHTML = '<div class="alert alert-success">Reservation confirmed! We\'ll contact you soon.</div>'; 
+      document.getElementById('reservationForm').reset(); 
+      setTimeout(() => msg.innerHTML = '', 4000); 
+    } else { 
+      msg.innerHTML = '<div class="alert alert-danger">Please fix errors: Name (alphabets only), 11-digit phone, valid email.</div>'; 
+    }
+  });
+</script>
+</body>
+</html>

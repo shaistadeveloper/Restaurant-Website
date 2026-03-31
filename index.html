@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Saffron Terrace | Premium Restaurant Pakistan</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23d4af37'/%3E%3Ctext x='50' y='72' text-anchor='middle' fill='%235d3a1a' font-size='52'%3E🥄%3C/text%3E%3C/svg%3E">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fefaf5;
+      overflow-x: hidden;
+    }
+    
+    h1, h2, h3, h4, .logo-font {
+      font-family: 'Playfair Display', serif;
+    }
+    
+    /* Custom Navbar with Logo */
+    .navbar-custom {
+      background: rgba(10, 25, 30, 0.98);
+      backdrop-filter: blur(12px);
+      padding: 0.8rem 0;
+      transition: all 0.4s ease;
+      border-bottom: 1px solid rgba(218, 165, 32, 0.3);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+    }
+    
+    .navbar-custom.scrolled {
+      padding: 0.5rem 0;
+      background: rgba(10, 25, 30, 0.99);
+    }
+    
+    /* Logo Container */
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    
+    .logo-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #d4af37, #b8860b);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      color: #1a2a2f;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+      transition: transform 0.3s ease;
+    }
+    
+    .logo-container:hover .logo-icon {
+      transform: scale(1.05);
+    }
+    
+    .logo-text-wrapper {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #d4af37, #f3e5ab);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: 1px;
+    }
+    
+    .logo-est {
+      font-size: 0.7rem;
+      color: #d4af37;
+      letter-spacing: 2px;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+    
+    .nav-link {
+      color: #f5f0e6 !important;
+      font-weight: 500;
+      margin: 0 0.8rem;
+      position: relative;
+      transition: 0.3s;
+      font-size: 0.95rem;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #d4af37, #f3e5ab);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+    
+    /* Hero Section */
+    .hero {
+      height: 90vh;
+      background: linear-gradient(135deg, rgba(10, 25, 30, 0.88), rgba(0, 0, 0, 0.75)), url('https://images.pexels.com/photos/260922/pexels-photo-260922.jpeg?auto=compress&cs=tinysrgb&w=1600');
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+    
+    .hero-content {
+      text-align: center;
+      color: white;
+    }
+    
+    .hero-badge {
+      background: rgba(212, 175, 55, 0.2);
+      backdrop-filter: blur(5px);
+      padding: 8px 20px;
+      border-radius: 40px;
+      display: inline-block;
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      margin-bottom: 1.5rem;
+    }
+    
+    .hero-title {
+      font-size: 4.5rem;
+      font-weight: 800;
+      margin: 1rem 0;
+      text-shadow: 2px 2px 20px rgba(0,0,0,0.5);
+    }
+    
+    .gold-divider {
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, #d4af37, #f3e5ab);
+      margin: 1.5rem auto;
+    }
+    
+    /* Section Styles */
+    .section-padding {
+      padding: 100px 0;
+    }
+    
+    .section-title {
+      text-align: center;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #1e2a2f;
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .section-subtitle {
+      text-align: center;
+      color: #7a6e5d;
+      margin-bottom: 3rem;
+      font-size: 1rem;
+    }
+    
+    /* Menu Cards */
+    .menu-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      cursor: pointer;
+      position: relative;
+    }
+    
+    .menu-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 25px 45px rgba(212, 175, 55, 0.15);
+    }
+    
+    .menu-img {
+      height: 210px;
+      object-fit: cover;
+      width: 100%;
+      transition: transform 0.5s ease;
+    }
+    
+    .menu-card:hover .menu-img {
+      transform: scale(1.05);
+    }
+    
+    .menu-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: linear-gradient(135deg, #d4af37, #b8860b);
+      color: #1a2a2f;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      z-index: 2;
+    }
+    
+    .menu-content {
+      padding: 1.2rem;
+    }
+    
+    .menu-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      color: #1e2a2f;
+    }
+    
+    .menu-desc {
+      font-size: 0.8rem;
+      color: #7a6e5d;
+      margin-bottom: 0.8rem;
+      line-height: 1.4;
+    }
+    
+    .menu-price {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #d4af37;
+    }
+    
+    /* Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      height: 260px;
+    }
+    
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .gallery-overlay {
+      position: absolute;
+      bottom: -100%;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(212, 175, 55, 0.95));
+      padding: 1.5rem;
+      transition: bottom 0.4s ease;
+      color: white;
+    }
+    
+    .gallery-item:hover .gallery-overlay {
+      bottom: 0;
+    }
+    
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+    
+    /* Form Styles */
+    .form-card {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 28px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    }
+    
+    .form-control-custom {
+      border: 2px solid #eee;
+      border-radius: 12px;
+      padding: 12px 18px;
+      transition: all 0.3s;
+    }
+    
+    .form-control-custom:focus {
+      border-color: #d4af37;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+    }
+    
+    /* Award Cards */
+    .award-card {
+      text-align: center;
+      padding: 2rem;
+      background: white;
+      border-radius: 20px;
+      transition: all 0.3s;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    }
+    
+    .award-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 35px rgba(0,0,0,0.1);
+    }
+    
+    .award-icon {
+      font-size: 3rem;
+      color: #d4af37;
+      margin-bottom: 1rem;
+    }
+    
+    /* Buttons */
+    .btn-gold {
+      background: linear-gradient(135deg, #d4af37, #b8860b);
+      color: #1a2a2f;
+      border: none;
+      padding: 12px 32px;
+      border-radius: 40px;
+      font-weight: 700;
+      transition: all 0.3s;
+    }
+    
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+      color: #1a2a2f;
+    }
+    
+    .btn-outline-gold {
+      border: 2px solid #d4af37;
+      background: transparent;
+      color: #d4af37;
+      padding: 10px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    
+    .btn-outline-gold:hover {
+      background: #d4af37;
+      color: #1a2a2f;
+    }
+    
+    /* Footer */
+    .footer {
+      background: #0f1f24;
+      color: #f5f0e6;
+      padding: 3rem 0 2rem;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-title { font-size: 2.2rem; }
+      .section-title { font-size: 2rem; }
+      .section-padding { padding: 60px 0; }
+      .logo-text { font-size: 1.2rem; }
+      .logo-icon { width: 40px; height: 40px; font-size: 20px; }
+      .logo-est { font-size: 0.6rem; }
+    }
+    
+    @media (max-width: 576px) {
+      .logo-text { font-size: 1rem; }
+      .logo-icon { width: 35px; height: 35px; font-size: 18px; }
+      .logo-est { font-size: 0.55rem; }
+    }
+    
+    .invalid-feedback-custom {
+      display: none;
+      font-size: 0.8rem;
+      color: #dc3545;
+      margin-top: 5px;
+    }
+    
+    .is-invalid ~ .invalid-feedback-custom {
+      display: block;
+    }
+    
+    .about-text {
+      line-height: 1.8;
+      color: #5a4a3a;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar with Logo and EST 2010 -->
+<nav class="navbar navbar-expand-lg navbar-custom fixed-top" id="navbar">
+  <div class="container">
+    <a class="logo-container" href="#home">
+      <div class="logo-icon">
+        <i class="fas fa-utensil-spoon"></i>
+      </div>
+      <div class="logo-text-wrapper">
+        <div class="logo-text">Saffron Terrace</div>
+        <div class="logo-est">EST. 2010</div>
+      </div>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+        <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="reservation.html">Reserve</a></li>
+        <li class="nav-item"><a class="nav-link" href="awards.html">Awards</a></li>
+        <li class="nav-item"><a class="nav-link" href="location.html">Location</a></li>
+        <li class="nav-item"><a class="nav-link" href="feedback.html">Feedback</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+  <div class="container hero-content" data-aos="fade-up">
+    <div class="hero-badge">ESTABLISHED 2010</div>
+    <h1 class="hero-title">Where Flavors<br>Tell Stories</h1>
+    <div class="gold-divider"></div>
+    <p class="lead mb-4">Experience the finest fusion of tradition and innovation</p>
+    <a href="#reservation" class="btn btn-gold btn-lg me-3">Book a Table</a>
+    <a href="#menu" class="btn btn-outline-gold btn-lg">Explore Menu</a>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="section-padding">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+        <img src="https://images.pexels.com/photos/6267/menu-restaurant-vintage-table.jpg?auto=compress&cs=tinysrgb&w=800" class="img-fluid rounded-4 shadow-lg" style="border-radius: 30px;" alt="Restaurant">
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <h2 class="section-title text-start" style="font-size: 2.5rem;">Our Legacy</h2>
+        <div class="gold-divider" style="margin-left: 0; width: 60px;"></div>
+        <p class="about-text">Saffron Terrace is more than a restaurant—it's a celebration of culinary excellence. Born from a passion for authentic Pakistani flavors and a commitment to exceptional hospitality, we bring you dishes that honor tradition while embracing innovation.</p>
+        <p class="mt-3 about-text">Every ingredient is carefully selected, every recipe perfected, and every plate presented as art. Join us for an unforgettable dining experience across Pakistan.</p>
+        <div class="mt-4">
+          <i class="fas fa-star" style="color: #d4af37;"></i>
+          <i class="fas fa-star" style="color: #d4af37;"></i>
+          <i class="fas fa-star" style="color: #d4af37;"></i>
+          <i class="fas fa-star" style="color: #d4af37;"></i>
+          <i class="fas fa-star" style="color: #d4af37;"></i>
+          <p class="mt-2 fst-italic">"Rated Best Restaurant in Pakistan"</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Menu Section -->
+<section id="menu" class="section-padding" style="background: #fef9f0;">
+  <div class="container">
+    <h2 class="section-title" data-aos="fade-up">Our Signature Menu</h2>
+    <p class="section-subtitle" data-aos="fade-up">Click any dish to see complete details</p>
+    <div class="gold-divider"></div>
+    <div class="row g-4" id="menuContainer" data-aos="fade-up"></div>
+  </div>
+</section>
+
+<!-- Gallery Section -->
+<section id="gallery" class="section-padding">
+  <div class="container">
+    <h2 class="section-title" data-aos="fade-up">Visual Journey</h2>
+    <p class="section-subtitle" data-aos="fade-up">Moments from our culinary sanctuary</p>
+    <div class="gold-divider"></div>
+    <div class="gallery-grid" id="galleryContainer" data-aos="fade-up"></div>
+  </div>
+</section>
+
+<!-- Reservation Section -->
+<section id="reservation" class="section-padding" style="background: #fef9f0;">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-5" data-aos="fade-right">
+        <h2 class="section-title text-start" style="font-size: 2.2rem;">Reserve Your Table</h2>
+        <div class="gold-divider" style="margin-left: 0;"></div>
+        <p>Experience the finest dining across Pakistan. Secure your table for an unforgettable culinary journey.</p>
+        <div class="mt-4">
+          <div class="d-flex mb-3"><i class="fas fa-phone-alt fa-2x me-3" style="color: #d4af37;"></i><div><strong>Call Us</strong><br>+92 300 1234567</div></div>
+          <div class="d-flex"><i class="fas fa-envelope fa-2x me-3" style="color: #d4af37;"></i><div><strong>Email</strong><br>reservations@saffronterrace.pk</div></div>
+        </div>
+      </div>
+      <div class="col-lg-7" data-aos="fade-left">
+        <div class="form-card">
+          <form id="reservationForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <input type="text" class="form-control form-control-custom" id="resName" placeholder="Full Name">
+                <div class="invalid-feedback-custom">Only alphabets allowed</div>
+              </div>
+              <div class="col-md-6">
+                <input type="tel" class="form-control form-control-custom" id="resPhone" placeholder="Phone (11 digits)">
+                <div class="invalid-feedback-custom">Exactly 11 digits required</div>
+              </div>
+              <div class="col-md-6">
+                <input type="email" class="form-control form-control-custom" id="resEmail" placeholder="Email Address">
+                <div class="invalid-feedback-custom">Valid email required</div>
+              </div>
+              <div class="col-md-6">
+                <input type="date" class="form-control form-control-custom" id="resDate">
+              </div>
+              <div class="col-md-6">
+                <input type="time" class="form-control form-control-custom" id="resTime">
+              </div>
+              <div class="col-md-6">
+                <select class="form-select form-control-custom" id="resGuests">
+                  <option>1 Guest</option><option>2 Guests</option><option>3 Guests</option>
+                  <option>4 Guests</option><option>5+ Guests</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-gold w-100 py-3">Confirm Reservation</button>
+              </div>
+              <div id="resMessage" class="text-center mt-2"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Awards Section -->
+<section id="awards" class="section-padding">
+  <div class="container">
+    <h2 class="section-title" data-aos="fade-up">Awards & Recognition</h2>
+    <p class="section-subtitle" data-aos="fade-up">Celebrating excellence across Pakistan</p>
+    <div class="gold-divider"></div>
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="fade-up"><div class="award-card"><i class="fas fa-trophy award-icon"></i><h5>Best Fine Dining 2023</h5><p>Pakistan Food Awards</p></div></div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100"><div class="award-card"><i class="fas fa-medal award-icon"></i><h5>Chef of the Year</h5><p>Pakistan Culinary League</p></div></div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200"><div class="award-card"><i class="fas fa-star award-icon"></i><h5>Travelers' Choice 2024</h5><p>Pakistan Tourism Awards</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Location Section  -->
+<section id="location" class="section-padding" style="background: #fef9f0;">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+        <div class="form-card h-100">
+          <h3 class="mb-4">Visit Our Location</h3>
+          <div class="d-flex mb-4">
+            <i class="fas fa-map-marker-alt fa-2x me-3" style="color: #d4af37;"></i>
+            <div>
+              <strong>Address</strong><br>
+              Main Boulevard, DHA Phase 8<br>
+              Karachi, Pakistan
+            </div>
+          </div>
+          <div class="d-flex mb-4">
+            <i class="fas fa-clock fa-2x me-3" style="color: #d4af37;"></i>
+            <div>
+              <strong>Opening Hours</strong><br>
+              Monday - Sunday: 12:00 PM - 12:00 AM<br>
+              Friday Brunch: 1:00 PM - 4:00 PM
+            </div>
+          </div>
+          <div class="d-flex mb-4">
+            <i class="fas fa-globe fa-2x me-3" style="color: #d4af37;"></i>
+            <div>
+              <strong>Also Available In</strong><br>
+              Islamabad | Lahore | Karachi | Rawalpindi
+            </div>
+          </div>
+          <div class="d-flex">
+            <i class="fas fa-parking fa-2x me-3" style="color: #d4af37;"></i>
+            <div>
+              <strong>Parking</strong><br>
+              Free valet parking available
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="ratio ratio-16x9 rounded-4 overflow-hidden shadow">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d231335.4853254946!2d66.87230689386745!3d24.860402117492042!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb315c7f8c8f2d5%3A0xfc0a9f6f7c8b2d4e!2sKarachi%2C%20Pakistan!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+        <p class="text-center mt-3 text-muted"><i class="fas fa-location-dot me-1" style="color: #d4af37;"></i> Main Branch - Karachi, Pakistan</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Feedback Section -->
+<section id="feedback" class="section-padding">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8" data-aos="fade-up">
+        <h2 class="section-title">Guest Feedback</h2>
+        <p class="section-subtitle">Share your experience with us</p>
+        <div class="gold-divider"></div>
+        <div class="form-card">
+          <form id="feedbackForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <input type="text" class="form-control form-control-custom" id="fbName" placeholder="Your Name">
+                <div class="invalid-feedback-custom">Only alphabets allowed</div>
+              </div>
+              <div class="col-md-6">
+                <input type="email" class="form-control form-control-custom" id="fbEmail" placeholder="Email Address">
+                <div class="invalid-feedback-custom">Valid email required</div>
+              </div>
+              <div class="col-12">
+                <select class="form-select form-control-custom" id="fbRating">
+                  <option>5 - Excellent</option><option>4 - Very Good</option><option>3 - Good</option><option>2 - Fair</option><option>1 - Poor</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <textarea class="form-control form-control-custom" rows="4" id="fbMessage" placeholder="Tell us about your dining experience..."></textarea>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-gold w-100 py-3">Submit Feedback</button>
+              </div>
+              <div id="fbMessageSuccess" class="text-center mt-2"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4 mb-4 mb-md-0">
+        <div class="d-flex align-items-center mb-3">
+          <div class="logo-icon me-2" style="width: 45px; height: 45px; font-size: 22px;"><i class="fas fa-utensil-spoon"></i></div>
+          <div>
+            <h4 class="mb-0" style="color: #d4af37;">Saffron Terrace</h4>
+            <small style="color: #b8860b;">EST. 2010 | Pakistan</small>
+          </div>
+        </div>
+        <p>Where culinary artistry meets warm hospitality. Experience the extraordinary across Pakistan.</p>
+      </div>
+      <div class="col-md-4 mb-4 mb-md-0">
+        <h5 class="mb-3">Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="#home" style="color: #ccc; text-decoration: none;">Home</a></li>
+          <li><a href="#menu" style="color: #ccc; text-decoration: none;">Menu</a></li>
+          <li><a href="#reservation" style="color: #ccc; text-decoration: none;">Reservations</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h5 class="mb-3">Follow Us</h5>
+        <div class="d-flex gap-3">
+          <a href="#" style="color: #d4af37; font-size: 1.5rem;"><i class="fab fa-facebook"></i></a>
+          <a href="#" style="color: #d4af37; font-size: 1.5rem;"><i class="fab fa-instagram"></i></a>
+          <a href="#" style="color: #d4af37; font-size: 1.5rem;"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+    <hr class="mt-4" style="border-color: #2a3a3f;">
+    <p class="text-center mb-0 mt-3">&copy; 2025 Saffron Terrace, Pakistan. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 800, once: true });
+  
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+  });
+  
+  // Complete Menu Items
+  const menuItems = [
+    { name: "Chicken Seekh Kabab", desc: "Minced chicken with aromatic spices, grilled to perfection on charcoal.", price: "450", category: "BBQ", img: "images/download.jpg" },
+    { name: "Garlic Naan", desc: "Soft naan bread topped with fresh garlic, cilantro and butter.", price: "120", category: "Bread", img: "images/Everyone may have a different interpretation of….jpg" },
+    { name: "Fish Tikka", desc: "Spiced boneless fish fillet, chargrilled to smoky perfection.", price: "750", category: "BBQ", img: "images/Spicy Fish Tikka (Air-Fried or Grilled).jpg" },
+    { name: "Daal Makhni", desc: "Creamy black lentils cooked overnight with butter and cream.", price: "450", category: "Main Course", img: "images/🍛✨ Dal Makhani – Creamy, Smoky, and Full of….jpg" },
+    { name: "Chicken Pizza", desc: "Wood-fired pizza with spicy chicken, bell peppers, olives and mozzarella.", price: "890", category: "Pizza", img: "images/pizza-with-extra-cheese-dried-herbs.jpg" },
+    { name: "Beef Burger", desc: "Juicy beef patty with lettuce, tomato, cheese and special sauce.", price: "650", category: "Burger", img: "images/High Quality Burger Image HD Quality High….jpg" },
+    { name: "Creamy Pasta", desc: "Fettuccine in creamy Alfredo sauce with mushrooms and herbs.", price: "590", category: "Pasta", img: "images/Creamy Penne Pasta - Recipessin.jpg" },
+    { name: "Caesar Salad", desc: "Fresh romaine lettuce, croutons, parmesan with Caesar dressing.", price: "480", category: "Salad", img: "images/How to make a Vegan Caesar Salad including the….jpg" },
+    { name: "Grilled Sandwich", desc: "Grilled chicken breast with lettuce, tomatoes and garlic mayo.", price: "520", category: "Sandwich", img: "images/A crispy, golden-brown grilled cheese sandwich….jpg" },
+    { name: "Zinger Burger", desc: "Crispy fried chicken fillet with spicy mayo and lettuce.", price: "580", category: "Burger", img: "images/A crispy golden fried chicken zinger burger with….jpg" },
+    { name: "Chicken Broast", desc: "Crispy fried chicken served with fries and coleslaw.", price: "690", category: "Fast Food", img: "images/Discover the most mouth-watering Southern Fried….jpg" },
+    { name: "Lasagna", desc: "Layers of pasta, meat sauce, béchamel and melted cheese.", price: "790", category: "Pasta", img: "images/Lazanya 🍝🍷.jpg" },
+    { name: "French Fries", desc: "Crispy golden fries served with ketchup and mayo.", price: "250", category: "Appetizer", img: "images/french-fries-with-mayonnaise-ketchup.jpg" },
+    { name: "Sushi Platter", desc: "Assorted fresh sushi rolls with soy sauce and wasabi.", price: "1250", category: "Japanese", img: "images/A colorful sushi spread with nigiri, sashimi, and….jpg" },
+    { name: "Tomato Soup", desc: "Creamy tomato soup with croutons and fresh herbs.", price: "320", category: "Soup", img: "images/This Roasted Red Pepper and Tomato Soup Recipe….jpg" },
+    { name: "Grilled Steak", desc: "Premium beef steak with mashed potatoes and vegetables.", price: "1650", category: "Steak", img: "images/Juicy Grilled Steak with Roasted Vegetables and Zesty Lemon-Herb Sauce.jpg" },
+    { name: "Coffee", desc: "Rich aromatic brewed coffee with cream on side.", price: "280", category: "Beverages", img: "images/Caffe Mocha Magic for Chocolate Coffee Lovers….jpg" },
+    { name: "Tea", desc: "Traditional Pakistani chai with cardamom and milk.", price: "150", category: "Beverages", img: "images/Qatar’s most loved tea—strong black tea brewed….jpg" },
+    { name: "Ice Cream", desc: "Creamy vanilla, chocolate or strawberry ice cream.", price: "220", category: "Dessert", img: "images/Three different ice cream sundaes are presented in….jpg" },
+    { name: "Zafrani Kheer", desc: "Traditional rice pudding infused with saffron and nuts.", price: "290", category: "Dessert", img: "images/A slow-cooked rice pudding infused with saffron….jpg" },
+    { name: "Pancake", desc: "Fluffy pancakes served with maple syrup and butter.", price: "390", category: "Breakfast", img: "images/A mouth-watering image of a (stack of fluffy….jpg" },
+    { name: "Brownie", desc: "Warm chocolate brownie with vanilla ice cream.", price: "380", category: "Dessert", img: "images/Um brownie de chocolate é uma obra de arte….jpg" },
+   { name: "Lava Cake", desc: "Decadent chocolate lava cake with molten center, served with ice cream.", price: "450", category: "Dessert", img: "images/The aroma of warm, rich chocolate wafting through….jpg" },
+    { name: "Chocolate Donuts", desc: "Freshly baked donuts with chocolate glaze.", price: "280", category: "Dessert", img: "images/22 Sweet Valentine Donut Ideas That Look….jpg" },
+    { name: "Orange Juice", desc: "Freshly squeezed orange juice, no added sugar.", price: "240", category: "Beverages", img: "images/Renjith Ramesan _ Orange juice done for @domeskw….jpg" },
+    { name: "Pineapple Milkshake", desc: "Creamy milkshake with fresh pineapple chunks.", price: "320", category: "Beverages", img: "images/Bring a taste of the tropics to your kitchen with….jpg" },
+    { name: "Cold Drink", desc: "Chilled soft drink (Coke, Sprite or Fanta).", price: "150", category: "Beverages", img: "images/🍊Три ярких визуала — Sprite, Coca-Cola и Fanta —….jpg" },
+   
+  ];
+  
+  function buildMenu() {
+    const container = document.getElementById('menuContainer');
+    container.innerHTML = '';
+    menuItems.forEach(item => {
+      container.innerHTML += `
+        <div class="col-lg-4 col-md-6">
+          <div class="menu-card" data-name="${item.name.replace(/"/g, '&quot;')}" data-desc="${item.desc.replace(/"/g, '&quot;')}" data-price="${item.price}" data-img="${item.img}">
+            <div class="position-relative"><img src="${item.img}" class="menu-img" alt="${item.name}" onerror="this.src='https://placehold.co/600x400/f5e6d3/b8860b?text=${encodeURIComponent(item.name)}'"><span class="menu-badge">${item.category}</span></div>
+            <div class="menu-content"><h5 class="menu-title">${item.name}</h5><p class="menu-desc">${item.desc.substring(0, 55)}...</p><span class="menu-price">₨ ${item.price}</span></div>
+          </div>
+        </div>
+      `;
+    });
+  }
+  
+  // Modal
+  const modalHtml = `<div class="modal fade" id="menuModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header border-0"><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body text-center pb-4"><img id="modalImg" src="" class="img-fluid rounded-3 mb-3" style="max-height: 250px;"><h3 id="modalName" class="mb-2"></h3><p id="modalDesc" class="text-muted"></p><h2 class="menu-price mt-3">₨ <span id="modalPrice"></span></h2></div></div></div></div>`;
+  document.body.insertAdjacentHTML('beforeend', modalHtml);
+  
+  document.addEventListener('click', (e) => {
+    const card = e.target.closest('.menu-card');
+    if (card) {
+      document.getElementById('modalName').innerText = card.getAttribute('data-name');
+      document.getElementById('modalDesc').innerText = card.getAttribute('data-desc');
+      document.getElementById('modalPrice').innerText = card.getAttribute('data-price');
+      document.getElementById('modalImg').src = card.getAttribute('data-img');
+      new bootstrap.Modal(document.getElementById('menuModal')).show();
+    }
+  });
+  
+  // Gallery
+  const galleryImages = [
+    "https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "https://images.pexels.com/photos/1267320/pexels-photo-1267320.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "https://images.pexels.com/photos/67468/pexels-photo-67468.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "https://images.pexels.com/photos/260922/pexels-photo-260922.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=600",
+    "https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=600"
+  ];
+  
+  function buildGallery() {
+    const container = document.getElementById('galleryContainer');
+    container.innerHTML = '';
+    galleryImages.forEach((img, i) => {
+      container.innerHTML += `<div class="gallery-item"><img src="${img}" alt="Gallery"><div class="gallery-overlay"><h5>Gourmet Experience</h5><p class="mb-0 small">Saffron Terrace Pakistan</p></div></div>`;
+    });
+  }
+  
+  // Validation
+  function validateAlpha(s) { return /^[A-Za-z\s]+$/.test(s.trim()); }
+  function validatePhone(p) { return /^\d{11}$/.test(p); }
+  function validateEmail(e) { return /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/.test(e); }
+  
+  // Reservation
+  document.getElementById('reservationForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('resName'), phone = document.getElementById('resPhone'), email = document.getElementById('resEmail');
+    let valid = true;
+    [name, phone, email].forEach(f => f.classList.remove('is-invalid'));
+    if (!validateAlpha(name.value)) { name.classList.add('is-invalid'); valid = false; }
+    if (!validatePhone(phone.value)) { phone.classList.add('is-invalid'); valid = false; }
+    if (!validateEmail(email.value)) { email.classList.add('is-invalid'); valid = false; }
+    const msg = document.getElementById('resMessage');
+    if (valid) { msg.innerHTML = '<div class="alert alert-success">Reservation confirmed! We\'ll contact you soon.</div>'; document.getElementById('reservationForm').reset(); setTimeout(() => msg.innerHTML = '', 4000); }
+    else { msg.innerHTML = '<div class="alert alert-danger">Please fix errors: Name (alphabets only), 11-digit phone, valid email.</div>'; }
+  });
+  
+  // Feedback
+  document.getElementById('feedbackForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('fbName'), email = document.getElementById('fbEmail');
+    let valid = true;
+    name.classList.remove('is-invalid'); email.classList.remove('is-invalid');
+    if (!validateAlpha(name.value)) { name.classList.add('is-invalid'); valid = false; }
+    if (!validateEmail(email.value)) { email.classList.add('is-invalid'); valid = false; }
+    const msg = document.getElementById('fbMessageSuccess');
+    if (valid) { msg.innerHTML = '<div class="alert alert-success">Thank you for your valuable feedback!</div>'; document.getElementById('feedbackForm').reset(); setTimeout(() => msg.innerHTML = '', 4000); }
+    else { msg.innerHTML = '<div class="alert alert-danger">Please fix errors: Name (alphabets only), valid email.</div>'; }
+  });
+  
+  buildMenu();
+  buildGallery();
+  
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
